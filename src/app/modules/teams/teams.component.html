@@ -1,0 +1,179 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-950 p-6">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
+          <span class="material-icons text-primary-500 text-4xl">groups</span> Team Management
+        </h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">{{ teamSvc.teams().length }} teams · {{ teamSvc.members().length }} members</p>
+      </div>
+      <button (click)="toggleCreateTeam()" class="btn-primary flex items-center gap-2">
+        <span class="material-icons">add</span> New Team
+      </button>
+    </div>
+
+    <!-- Create Team Form -->
+    <div *ngIf="showCreateTeam()" class="card p-6 mb-8 animate-fade-in-up">
+      <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-5">Create New Team</h2>
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Team Name *</label>
+          <input type="text" [ngModel]="teamName()" (ngModelChange)="teamName.set($event)"
+                 class="input-field" placeholder="e.g. Frontend Team">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
+          <input type="text" [ngModel]="teamDescription()" (ngModelChange)="teamDescription.set($event)"
+                 class="input-field" placeholder="Team description">
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Color</label>
+        <div class="flex gap-3 flex-wrap">
+          <button *ngFor="let c of colors" (click)="setTeamColor(c)"
+                  class="w-8 h-8 rounded-full transition-all duration-200"
+                  [style.background]="c"
+                  [class.ring-2]="teamColor() === c"
+                  [class.ring-offset-2]="teamColor() === c"
+                  [class.ring-gray-400]="teamColor() === c">
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-5">
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Icon</label>
+        <div class="flex gap-2 flex-wrap">
+          <button *ngFor="let icon of icons" (click)="setTeamIcon(icon)"
+                  class="w-10 h-10 rounded-xl text-xl flex items-center justify-center transition-all"
+                  [class.bg-primary-100]="teamIcon() === icon"
+                  [class.bg-gray-100]="teamIcon() !== icon"
+                  [class.dark:bg-gray-700]="teamIcon() !== icon">
+            {{ icon }}
+          </button>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button (click)="createTeam()" class="btn-primary py-2 px-6 text-sm">Create Team</button>
+        <button (click)="showCreateTeam.set(false)" class="px-6 py-2 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm transition-all">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Teams Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div *ngFor="let team of teamSvc.teams()"
+           class="card overflow-hidden group cursor-pointer"
+           (click)="selectTeam(team.id)">
+        <div class="h-2" [style.background]="team.color"></div>
+        <div class="p-5">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl text-2xl flex items-center justify-center"
+                   [style.background]="team.color + '20'">{{ team.icon }}</div>
+              <div>
+                <h3 class="font-bold text-gray-900 dark:text-white">{{ team.name }}</h3>
+                <p class="text-xs text-gray-400">{{ getTeamMembers(team.id).length }} members</p>
+              </div>
+            </div>
+            <button (click)="deleteTeam(team.id, team.name); stopProp($event)"
+                    class="w-8 h-8 rounded-lg text-gray-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100">
+              <span class="material-icons text-sm">delete</span>
+            </button>
+          </div>
+
+          <p class="text-sm text-gray-500 dark:text-gray-400 mb-4 min-h-10">{{ team.description || 'No description' }}</p>
+
+          <div class="flex gap-4 text-center mb-4">
+            <div class="flex-1 p-2 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <div class="text-lg font-bold" [style.color]="team.color">{{ getTeamMembers(team.id).length }}</div>
+              <div class="text-xs text-gray-400">Members</div>
+            </div>
+            <div class="flex-1 p-2 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <div class="text-lg font-bold" [style.color]="team.color">{{ getTeamTaskCount(team.id) }}</div>
+              <div class="text-xs text-gray-400">Tasks</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <div class="flex -space-x-2">
+              <img *ngFor="let m of getTeamMembers(team.id).slice(0,4)"
+                   [src]="m.avatar" [title]="m.name"
+                   class="w-8 h-8 rounded-full border-2 border-white dark:border-gray-800">
+            </div>
+            <button (click)="openAddMember(team.id); stopProp($event)"
+                    class="flex items-center gap-1 text-xs text-primary-500 hover:text-primary-600 font-medium">
+              <span class="material-icons text-sm">person_add</span> Add
+            </button>
+          </div>
+        </div>
+
+        <!-- Expanded Members -->
+        <div *ngIf="selectedTeamId() === team.id"
+             class="border-t border-gray-100 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-700/50 space-y-2 animate-fade-in">
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Members</p>
+          <div *ngFor="let member of getTeamMembers(team.id)"
+               class="flex items-center gap-3 p-2 rounded-xl hover:bg-white dark:hover:bg-gray-700 transition-all"
+               (click)="stopProp($event)">
+            <img [src]="member.avatar" class="w-9 h-9 rounded-full">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ member.name }}</p>
+              <p class="text-xs text-gray-400 truncate">{{ member.role }}</p>
+            </div>
+            <button (click)="removeMember(member.id, member.name)"
+                    class="w-7 h-7 rounded-lg text-gray-300 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center justify-center transition-all">
+              <span class="material-icons text-sm">remove_circle</span>
+            </button>
+          </div>
+          <div *ngIf="getTeamMembers(team.id).length === 0" class="text-center text-gray-400 text-sm py-4">No members yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div *ngIf="teamSvc.teams().length === 0" class="text-center py-24 text-gray-400">
+      <span class="material-icons text-6xl mb-4 block">groups</span>
+      <p class="text-xl font-medium mb-2">No teams yet</p>
+      <p class="text-sm">Click "New Team" to get started</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Add Member Modal -->
+<div *ngIf="showAddMember()"
+     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+     (click)="closeAddMember()">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200 dark:border-gray-700 animate-fade-in-up"
+       (click)="stopProp($event)">
+    <div class="p-6 border-b border-gray-100 dark:border-gray-700">
+      <h2 class="text-xl font-bold text-gray-900 dark:text-white">Add Team Member</h2>
+    </div>
+    <div class="p-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name *</label>
+        <input type="text" [ngModel]="memberName()" (ngModelChange)="memberName.set($event)"
+               class="input-field" placeholder="Full Name">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
+        <input type="email" [ngModel]="memberEmail()" (ngModelChange)="memberEmail.set($event)"
+               class="input-field" placeholder="user@company.com">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label>
+        <input type="text" [ngModel]="memberRole()" (ngModelChange)="memberRole.set($event)"
+               class="input-field" placeholder="Developer, Designer...">
+      </div>
+    </div>
+    <div class="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3 justify-end">
+      <button (click)="closeAddMember()"
+              class="px-5 py-2 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 text-sm transition-all">
+        Cancel
+      </button>
+      <button (click)="addMember()" class="btn-primary py-2 px-5 text-sm">Add Member</button>
+    </div>
+  </div>
+</div>

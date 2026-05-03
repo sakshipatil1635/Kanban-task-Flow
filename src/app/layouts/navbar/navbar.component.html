@@ -1,0 +1,174 @@
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  [ngClass]="{
+    'bg-white shadow-lg':         isScrolled() && !darkMode.isDark(),
+    'bg-gray-900 shadow-lg':      isScrolled() &&  darkMode.isDark(),
+    'bg-transparent':             !isScrolled()
+  }">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a routerLink="/" class="flex items-center group">
+        <img
+          src="assets/images/Kanban-Task-Flow.png"
+          alt="Kanban Task Flow Logo"
+          class="navbar-logo"
+        />
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-1">
+        <button (click)="scrollTo('home')" class="nav-btn"
+          [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+          Home
+        </button>
+        <button (click)="scrollTo('features')" class="nav-btn"
+          [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+          Features
+        </button>
+        <button (click)="scrollTo('why-choose-us')" class="nav-btn"
+          [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+          Why Choose Us
+        </button>
+        <ng-container *ngIf="auth.isAuthenticated()">
+          <a routerLink="/dashboard" routerLinkActive="nav-active" class="nav-btn"
+            [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+            Dashboard
+          </a>
+          <a routerLink="/board" routerLinkActive="nav-active" class="nav-btn"
+            [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+            Statistics
+          </a>
+          <a routerLink="/teams" routerLinkActive="nav-active" class="nav-btn"
+            [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+            Teams
+          </a>
+        </ng-container>
+        <button (click)="scrollTo('contact')" class="nav-btn"
+          [ngClass]="isScrolled() ? (darkMode.isDark() ? 'text-gray-100' : 'text-gray-700') : 'text-white'">
+          Contact
+        </button>
+      </div>
+
+      <!-- Right Side -->
+      <div class="flex items-center gap-3">
+
+        <!-- Dark Mode Toggle -->
+        <button (click)="darkMode.toggle()"
+          class="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-200 hover:bg-white/20"
+          [ngClass]="{
+            'text-white':    !isScrolled(),
+            'text-gray-700':  isScrolled() && !darkMode.isDark(),
+            'text-gray-100':  isScrolled() &&  darkMode.isDark()
+          }">
+          <span class="material-icons text-xl">{{ darkMode.isDark() ? 'light_mode' : 'dark_mode' }}</span>
+        </button>
+
+        <!-- NOT logged in: Sign In + Sign Up -->
+        <ng-container *ngIf="!auth.isAuthenticated()">
+          <a routerLink="/auth/sign-in"
+            class="hidden sm:block px-4 py-2 rounded-xl text-sm font-medium border-2 transition-all duration-200"
+            [ngClass]="{
+              'border-white text-white hover:bg-white/10':                   !isScrolled(),
+              'border-primary-500 text-primary-500 hover:bg-primary-50':     isScrolled() && !darkMode.isDark(),
+              'border-primary-400 text-primary-400 hover:bg-primary-900/20': isScrolled() &&  darkMode.isDark()
+            }">
+            Sign In
+          </a>
+          <a routerLink="/auth/sign-up" class="btn-primary text-sm px-4 py-2 rounded-xl hidden sm:block">
+            Sign Up
+          </a>
+        </ng-container>
+
+        <!-- Logged in: Profile icon dropdown -->
+        <ng-container *ngIf="auth.isAuthenticated()">
+          <div class="profile-dropdown-wrapper" (click)="$event.stopPropagation()">
+            <button (click)="toggleProfileMenu()" class="profile-trigger-btn"
+              [ngClass]="isScrolled()
+                ? (darkMode.isDark() ? 'profile-trigger-dark' : 'profile-trigger-light')
+                : 'profile-trigger-transparent'">
+              <div class="profile-trigger-avatar">{{ currentUserInitial() }}</div>
+              <span class="profile-trigger-name">{{ currentUserName() }}</span>
+              <span class="material-icons text-sm opacity-60">expand_more</span>
+            </button>
+            <!-- Profile Dropdown -->
+            <div *ngIf="profileMenuOpen()" class="profile-dropdown"
+              [ngClass]="darkMode.isDark() ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'">
+              <!-- User info -->
+              <div class="profile-user-info">
+                <div class="profile-avatar">{{ currentUserInitial() }}</div>
+                <div>
+                  <div class="profile-user-name"
+                    [ngClass]="darkMode.isDark() ? 'text-white' : 'text-gray-900'">
+                    {{ currentUserName() }}
+                  </div>
+                  <div class="profile-user-email"
+                    [ngClass]="darkMode.isDark() ? 'text-gray-400' : 'text-gray-500'">
+                    {{ currentUserEmail() }}
+                  </div>
+                </div>
+              </div>
+              <div class="profile-divider" [ngClass]="darkMode.isDark() ? 'border-gray-700' : 'border-gray-100'"></div>
+              <!-- Options -->
+              <button (click)="onMyProfile()" class="profile-menu-item"
+                [ngClass]="darkMode.isDark() ? 'text-gray-200 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-50'">
+                <span class="material-icons text-base">person</span> My Profile
+              </button>
+              <button (click)="onSettings()" class="profile-menu-item"
+                [ngClass]="darkMode.isDark() ? 'text-gray-200 hover:bg-gray-700' : 'text-gray-700 hover:bg-gray-50'">
+                <span class="material-icons text-base">settings</span> Settings
+              </button>
+              <div class="profile-divider" [ngClass]="darkMode.isDark() ? 'border-gray-700' : 'border-gray-100'"></div>
+              <button (click)="auth.signOut()" class="profile-menu-item text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20">
+                <span class="material-icons text-base">logout</span> Logout
+              </button>
+            </div>
+          </div>
+        </ng-container>
+
+        <!-- Mobile Menu Button -->
+        <button (click)="toggleMenu()"
+          class="lg:hidden w-9 h-9 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all"
+          [ngClass]="{
+            'text-white':    !isScrolled(),
+            'text-gray-700':  isScrolled() && !darkMode.isDark(),
+            'text-gray-100':  isScrolled() &&  darkMode.isDark()
+          }">
+          <span class="material-icons">{{ mobileMenuOpen() ? 'close' : 'menu' }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="mobileMenuOpen()"
+      class="lg:hidden bg-white dark:bg-gray-900 rounded-2xl shadow-xl p-4 mb-4 border border-gray-100 dark:border-gray-700">
+      <div class="flex flex-col gap-1">
+        <button (click)="scrollTo('home')" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Home</button>
+        <button (click)="scrollTo('features')" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Features</button>
+        <button (click)="scrollTo('why-choose-us')" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Why Choose Us</button>
+        <ng-container *ngIf="auth.isAuthenticated()">
+          <a routerLink="/dashboard" (click)="mobileMenuOpen.set(false)" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Dashboard</a>
+          <a routerLink="/board" (click)="mobileMenuOpen.set(false)" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Boards</a>
+          <a routerLink="/teams" (click)="mobileMenuOpen.set(false)" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Teams</a>
+        </ng-container>
+        <button (click)="scrollTo('contact')" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Contact</button>
+        <div class="border-t border-gray-200 dark:border-gray-700 my-2"></div>
+        <!-- Mobile auth -->
+        <ng-container *ngIf="!auth.isAuthenticated()">
+          <a routerLink="/auth/sign-in" (click)="mobileMenuOpen.set(false)"
+            class="px-4 py-3 rounded-xl text-primary-500 font-medium text-sm hover:bg-primary-50 dark:hover:bg-primary-900/20 transition-all">Sign In</a>
+          <a routerLink="/auth/sign-up" (click)="mobileMenuOpen.set(false)"
+            class="btn-primary text-center text-sm py-3">Sign Up Free</a>
+        </ng-container>
+        <ng-container *ngIf="auth.isAuthenticated()">
+          <div class="px-4 py-2 text-sm font-semibold text-gray-900 dark:text-white">{{ currentUserName() }}</div>
+          <div class="px-4 pb-2 text-xs text-gray-500 dark:text-gray-400">{{ currentUserEmail() }}</div>
+          <button (click)="onMyProfile()" class="mobile-nav-btn text-gray-700 dark:text-gray-300">My Profile</button>
+          <button (click)="onSettings()" class="mobile-nav-btn text-gray-700 dark:text-gray-300">Settings</button>
+          <button (click)="auth.signOut()" class="mobile-nav-btn text-red-500">Logout</button>
+        </ng-container>
+      </div>
+    </div>
+
+  </div>
+</nav>

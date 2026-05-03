@@ -1,0 +1,201 @@
+:host { display: block; }
+
+.navbar-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.navbar-logo:hover { opacity: 0.85; transform: scale(1.02); }
+
+/* Desktop nav buttons */
+.nav-btn {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.12); }
+.nav-active { font-weight: 700; text-decoration: underline; }
+
+/* Mobile nav buttons */
+.mobile-nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.mobile-nav-btn:hover { background: rgba(14,165,164,0.08); }
+
+/* Profile trigger button (avatar + name) */
+.profile-trigger-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.3rem;
+  border-radius: 2rem;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  color: inherit;
+}
+.profile-trigger-btn:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.3);
+  transform: scale(1.02);
+}
+
+.profile-trigger-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  color: white;
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.profile-trigger-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: none; /* hidden on mobile, shown sm+ via component class */
+}
+
+@media (min-width: 640px) {
+  .profile-trigger-name { display: block; }
+}
+
+/* Profile trigger color variants */
+.profile-trigger-transparent {
+  border-color: rgba(255,255,255,0.25);
+  color: white;
+}
+.profile-trigger-light {
+  border-color: #e5e7eb;
+  color: #374151;
+  background: rgba(0,0,0,0.03);
+}
+.profile-trigger-dark {
+  border-color: #374151;
+  color: #f3f4f6;
+  background: rgba(255,255,255,0.05);
+}
+
+/* Legacy icon button kept for fallback */
+.profile-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.profile-icon-btn:hover { background: rgba(255,255,255,0.15); transform: scale(1.08); }
+
+/* Dropdown container */
+.profile-dropdown-wrapper {
+  position: relative;
+}
+
+/* Dropdown panel */
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 220px;
+  border: 1px solid;
+  border-radius: 0.875rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.16);
+  z-index: 9999;
+  overflow: hidden;
+  animation: dropdownFadeIn 0.15s ease forwards;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* User info block */
+.profile-user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-user-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.profile-user-email {
+  font-size: 0.75rem;
+  margin-top: 1px;
+}
+
+.profile-divider {
+  border-top: 1px solid;
+  margin: 0;
+}
+
+/* Dropdown menu items */
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}

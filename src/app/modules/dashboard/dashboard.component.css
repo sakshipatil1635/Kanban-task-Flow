@@ -1,0 +1,18 @@
+:host { display: block; }
+
+/* Stat card number pop on hover */
+.card:hover p.text-4xl {
+  transform: scale(1.04);
+  transition: transform 0.2s ease;
+}
+
+/* Chart canvas responsive */
+canvas {
+  max-height: 224px;
+}
+
+/* Recent tasks row hover */
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-700:hover {
+  transition: background 0.15s ease;
+}

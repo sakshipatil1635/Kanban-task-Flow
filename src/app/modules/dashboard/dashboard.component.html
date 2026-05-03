@@ -1,0 +1,104 @@
+<div class="min-h-screen bg-gray-50 dark:bg-gray-950 p-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+          {{ greeting }}, <span class="text-gradient">{{ (auth.authState().currentUser?.name?.split(' ') || [])[0] || 'User' }}</span> 👋
+        </h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">Here's your project overview for today.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a routerLink="/profile"
+          class="w-10 h-10 rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-primary-400 hover:text-primary-500 transition-all duration-200 shadow-sm"
+          title="My Profile">
+          <span class="material-icons text-lg">account_circle</span>
+        </a>
+        <a routerLink="/board" class="btn-primary flex items-center gap-2">
+          <span class="material-icons">dashboard</span> Open Board
+        </a>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div *ngFor="let s of statCards" class="card p-6 relative overflow-hidden group hover:-translate-y-1 transition-all duration-300">
+        <div class="absolute top-0 right-0 w-24 h-24 rounded-lg -translate-y-8 translate-x-8 opacity-10 group-hover:opacity-20 transition-opacity" [style.background]="s.color"></div>
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm font-medium">{{ s.label }}</p>
+            <p class="text-4xl font-bold mt-1" [style.color]="s.color">{{ s.value }}</p>
+          </div>
+          <div class="w-14 h-14 rounded-lg flex items-center justify-center" [style.background]="s.color+'20'">
+            <span class="material-icons text-2xl" [style.color]="s.color">{{ s.icon }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6 mb-8">
+      <div class="card p-6">
+        <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+          <span class="material-icons text-primary-500">pie_chart</span> Task Status
+        </h3>
+        <div class="h-56"><canvas #pieChart></canvas></div>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+          <span class="material-icons text-secondary-500">bar_chart</span> Team Productivity
+        </h3>
+        <div class="h-56"><canvas #barChart></canvas></div>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+          <span class="material-icons text-accent">show_chart</span> Completion Trend
+        </h3>
+        <div class="h-56"><canvas #lineChart></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+      <div class="card p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2"><span class="material-icons text-primary-500">assignment</span> Recent Tasks</h3>
+          <a routerLink="/board" class="text-primary-500 text-sm font-medium hover:text-primary-600">View All →</a>
+        </div>
+        <div class="space-y-3">
+          <div *ngFor="let task of recentTasks" class="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-xs text-primary-500">{{ task.taskId }}</span>
+                <span class="priority-badge" [ngClass]="getPriorityClass(task.priority)">{{ task.priority }}</span>
+              </div>
+              <p class="text-sm font-medium text-gray-900 dark:text-white truncate">{{ task.title }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <img *ngIf="getMember(task.assignedMemberId)" [src]="getMember(task.assignedMemberId)!.avatar" class="w-7 h-7 rounded-full" [title]="getMember(task.assignedMemberId)!.name">
+              <span class="text-xs text-gray-400">{{ task.dueDate }}</span>
+            </div>
+          </div>
+          <div *ngIf="recentTasks.length===0" class="text-center text-gray-400 py-8">
+            <span class="material-icons text-4xl mb-2 block">assignment_turned_in</span>
+            No tasks yet. <a routerLink="/board" class="text-primary-500">Create one →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <h3 class="font-bold text-gray-900 dark:text-white flex items-center gap-2 mb-4"><span class="material-icons text-accent">history</span> Activity Log</h3>
+        <div class="space-y-3 max-h-80 overflow-y-auto">
+          <div *ngFor="let log of logs" class="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors">
+            <div class="w-8 h-8 rounded-full bg-primary-500/10 flex items-center justify-center flex-shrink-0">
+              <span class="material-icons text-sm text-primary-500">bolt</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm text-gray-700 dark:text-gray-300"><span class="font-medium">{{ log.action }}</span> — {{ log.entityTitle }}</p>
+              <p class="text-xs text-gray-400 mt-0.5">{{ log.timestamp | date:'short' }}</p>
+            </div>
+          </div>
+          <div *ngIf="logs.length===0" class="text-center text-gray-400 py-8">
+            <span class="material-icons text-4xl mb-2 block">history</span> No activity yet.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

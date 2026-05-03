@@ -1,0 +1,391 @@
+/* =============================================================
+   NAVBAR — Light theme base (default)
+   CSS variables scoped to .navbar element
+   ============================================================= */
+.navbar {
+  /* Layout & background */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+  /* Light theme tokens */
+  --nav-text:         #1e293b;
+  --nav-text-hover:   #0ea5a4;
+  --nav-hover-bg:     rgba(14, 165, 164, 0.08);
+  --nav-bg:           rgba(255, 255, 255, 0.85);
+  --nav-border:       rgba(0, 0, 0, 0.08);
+  --nav-shadow:       0 4px 20px rgba(0, 0, 0, 0.08);
+  --toggle-color:     #0ea5a4;
+  --toggle-bg:        rgba(14, 165, 164, 0.10);
+  --toggle-border:    rgba(14, 165, 164, 0.40);
+  --hamburger-color:  #475569;
+  --mobile-bg:        rgba(255, 255, 255, 0.99);
+  --mobile-border:    rgba(0, 0, 0, 0.06);
+
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+/* Light — scrolled */
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--nav-shadow);
+}
+
+/* =============================================================
+   DARK THEME — applied via [class.dark-nav]="themeService.isDark()"
+   Since ViewEncapsulation.None is set, this selector works globally.
+   ALL dark overrides live here — nothing is missed.
+   ============================================================= */
+.navbar.dark-nav {
+  --nav-text:         #e2e8f0;
+  --nav-text-hover:   #2dd4bf;
+  --nav-hover-bg:     rgba(45, 212, 191, 0.12);
+  --nav-bg:           rgba(15, 23, 42, 0.85);
+  --nav-border:       rgba(255, 255, 255, 0.08);
+  --nav-shadow:       0 4px 20px rgba(0, 0, 0, 0.30);
+  --toggle-color:     #2dd4bf;
+  --toggle-bg:        rgba(45, 212, 191, 0.12);
+  --toggle-border:    rgba(45, 212, 191, 0.45);
+  --hamburger-color:  #cbd5e1;
+  --mobile-bg:        rgba(15, 23, 42, 0.99);
+  --mobile-border:    rgba(255, 255, 255, 0.07);
+
+  background: var(--nav-bg);
+  border-bottom-color: var(--nav-border);
+}
+
+/* Dark — scrolled: must re-apply dark background, not inherit light scrolled override */
+.navbar.dark-nav.scrolled {
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: var(--nav-shadow);
+}
+
+/* =============================================================
+   LOGO
+   ============================================================= */
+.navbar-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* =============================================================
+   DESKTOP NAV LINKS
+   color uses --nav-text which flips instantly on theme toggle
+   ============================================================= */
+.nav-link {
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--nav-text);          /* ← reacts to theme instantly */
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  line-height: 1.25;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--nav-text-hover);
+  background: var(--nav-hover-bg);
+}
+
+/* Applied by routerLinkActive directive */
+.nav-link-active {
+  color: var(--nav-text-hover) !important;
+  background: var(--nav-hover-bg) !important;
+  font-weight: 600;
+}
+
+/* =============================================================
+   THEME TOGGLE — always visible via explicit border
+   ============================================================= */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--toggle-border);
+  background: var(--toggle-bg);
+  color: var(--toggle-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(14, 165, 164, 0.20);
+  border-color: var(--toggle-color);
+  transform: scale(1.1);
+}
+
+/* =============================================================
+   USER AVATAR
+   ============================================================= */
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  color: white;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =============================================================
+   CTA BUTTONS
+   ============================================================= */
+.btn-primary-sm {
+  padding: 0.5rem 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(14, 165, 164, 0.3);
+  display: inline-block;
+}
+
+.btn-primary-sm:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(14, 165, 164, 0.4);
+}
+
+.btn-outline-sm {
+  padding: 0.5rem 1rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0ea5a4;
+  border: 1.5px solid #0ea5a4;
+  background: transparent;
+  transition: background 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.btn-outline-sm:hover {
+  background: #0ea5a4;
+  color: white;
+}
+
+/* =============================================================
+   MOBILE HAMBURGER — theme-aware via CSS variable
+   Replaces the broken Tailwind dark:text-slate-300 classes
+   ============================================================= */
+.mobile-menu-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--hamburger-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-menu-btn:hover {
+  background: var(--nav-hover-bg);
+  color: var(--nav-text-hover);
+}
+
+/* =============================================================
+   MOBILE DROPDOWN MENU
+   ============================================================= */
+.mobile-menu {
+  background: var(--mobile-bg);
+  border-top: 1px solid var(--mobile-border);
+  padding-bottom: 1rem;
+}
+
+/* =============================================================
+   MOBILE NAV LINKS
+   ============================================================= */
+.mobile-nav-link {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--nav-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  color: var(--nav-text-hover);
+  background: var(--nav-hover-bg);
+}
+/* ── Profile Trigger (shared navbar) ───────────────────────── */
+.shared-profile-wrapper {
+  position: relative;
+}
+
+.shared-profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem 0.3rem 0.3rem;
+  border-radius: 2rem;
+  border: 1.5px solid rgba(14,165,164,0.3);
+  background: rgba(14,165,164,0.06);
+  cursor: pointer;
+  color: var(--nav-text);
+  transition: all 0.2s ease;
+}
+.shared-profile-btn:hover {
+  border-color: rgba(14,165,164,0.6);
+  background: rgba(14,165,164,0.12);
+  transform: scale(1.02);
+}
+
+.shared-profile-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  color: white;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shared-profile-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dropdown */
+.shared-profile-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.875rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+  z-index: 9999;
+  overflow: hidden;
+  animation: sharedDropIn 0.15s ease forwards;
+}
+
+@keyframes sharedDropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.shared-profile-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+}
+
+.shared-profile-avatar-lg {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0ea5a4, #2563eb);
+  color: white;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shared-profile-fullname {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.shared-profile-email {
+  font-size: 0.72rem;
+  color: #6b7280;
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 140px;
+}
+
+.shared-profile-divider {
+  border-top: 1px solid #f3f4f6;
+  margin: 0;
+}
+
+.shared-profile-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.shared-profile-item:hover { background: #f9fafb; }
+.shared-profile-logout { color: #ef4444 !important; }
+.shared-profile-logout:hover { background: #fef2f2 !important; }
+
+/* Dark mode overrides for dropdown */
+.dark-nav .shared-profile-dropdown {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.dark-nav .shared-profile-fullname { color: #f9fafb; }
+.dark-nav .shared-profile-email { color: #9ca3af; }
+.dark-nav .shared-profile-divider { border-color: #374151; }
+.dark-nav .shared-profile-item { color: #e5e7eb; }
+.dark-nav .shared-profile-item:hover { background: #374151; }
+.dark-nav .shared-profile-logout { color: #f87171 !important; }
+.dark-nav .shared-profile-logout:hover { background: rgba(239,68,68,0.15) !important; }
